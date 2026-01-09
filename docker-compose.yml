@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  rsync-cron:
+    build: .
+    container_name: rsync-cron
+    cap_add:
+      - SYS_ADMIN
+    security_opt:
+      - label=disable
+    volumes:
+      # Mount your source and destination directories
+      - ./source:/source
+      - ./destination:/destination
+      # Mount rclone config
+      - ./rclone.conf:/root/.config/rclone/rclone.conf:ro
+    restart: always
